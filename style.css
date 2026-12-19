@@ -121,6 +121,7 @@ input[type=range]{width:100%;accent-color:var(--violet);height:30px}
 .code{background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:1rem;font-size:.78rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;min-height:9.5rem;overflow:auto}
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem}
+#servicesGrid{align-items:start}
 .card{position:relative;overflow:hidden;background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:1.6rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .25s,box-shadow .25s,opacity .3s}
 .card:hover{transform:translate(-4px,-4px) rotate(-.4deg);box-shadow:9px 9px 0 var(--ink)}
 .c-lav{background:var(--lav)}.c-pink{background:var(--pink)}.c-orange{background:var(--sun)}.c-mint{background:var(--mint)}.c-blue{background:var(--blue)}.c-white{background:var(--paper)}
