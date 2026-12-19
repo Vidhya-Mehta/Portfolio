@@ -144,7 +144,7 @@ input[type=range]{width:100%;accent-color:var(--violet);height:30px}
 .o-in,.sp-in{animation:fade .5s}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
 .spn{font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--violet))}
 .out h3,.stackpanel h3{font-size:2rem;margin:.3rem 0 .6rem}.out h4{font:700 .85rem var(--body);margin:1.2rem 0 .5rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem}.chip{padding:.3rem .9rem;border-radius:999px;font-size:.82rem;font-weight:500;background:var(--tint,var(--lav));border:1.5px solid var(--ink);animation:fade .5s both;animation-delay:calc(var(--i)*.05s)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .9rem;border-radius:999px;font-size:.82rem;font-weight:500;background:var(--tint,var(--lav));border:1.5px solid var(--ink);animation:fade .5s both;animation-delay:calc(var(--i)*.05s)}.chip img{width:1rem;height:1rem;object-fit:contain;flex:none}
 .out .chip{background:var(--sun)}
 .chip.real::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:.4rem}
 .first{margin:1.2rem 0;padding:1rem 1.2rem;border:2px solid var(--ink);background:var(--mint);border-radius:14px;color:var(--ink)}.first b{display:block;margin-bottom:.2rem}

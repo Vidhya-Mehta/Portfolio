@@ -120,9 +120,18 @@ const PROJECTS = [
 // Technology layers drawn from the areas of interest listed on this site. Names are editable.
 // Add a name to VERIFIED to mark it with a green dot once you have genuinely worked with it.
 const VERIFIED = new Set(['Semantic HTML', 'Responsive CSS', 'JavaScript', 'Interactive interfaces', 'Design systems', 'WCAG-minded UI']);
+const TECH_LOGOS = {
+  'Semantic HTML': 'https://cdn.simpleicons.org/html5/E34F26',
+  'Responsive CSS': 'https://cdn.simpleicons.org/css/663399',
+  JavaScript: 'https://cdn.simpleicons.org/javascript/F7DF1E',
+  'React Native': 'https://cdn.simpleicons.org/react/61DAFB',
+  'Android apps': 'https://cdn.simpleicons.org/android/3DDC84',
+  'iOS apps': 'https://cdn.simpleicons.org/apple/000000',
+  'Postman (API testing)': 'https://cdn.simpleicons.org/postman/FF6C37'
+};
 const STACK = [
   ['Frontend Development', 'The part people see and touch: structure, style and behaviour that feels clear on every screen.', ['Semantic HTML', 'Responsive CSS', 'JavaScript', 'Interactive interfaces', 'Design systems', 'WCAG-minded UI'], '#5b3df5', '#e0d6ff', '#fff'],
-  ['Backend Development', 'The logic behind the screen: the rules, accounts and services a product runs on.', ['REST APIs', 'User authentication', 'Business logic', 'Third-party integrations', 'API testing & documentation'], '#2f7be0', '#d3e5ff', '#fff'],
+  ['Backend Development', 'The logic behind the screen: the rules, accounts and services a product runs on.', ['REST APIs', 'User authentication', 'Business logic', 'Third-party integrations', 'Postman (API testing)', 'API testing & documentation'], '#2f7be0', '#d3e5ff', '#fff'],
   ['Mobile Development', 'Apps that live in a pocket, with one design language across Android and iOS.', ['React Native', 'Android apps', 'iOS apps', 'Cross-platform components', 'Native device features', 'Store deployment'], '#e0562f', '#ffd9c4', '#fff'],
   ['Databases', 'Where information lives, modelled with care and fetched quickly.', ['Database design', 'Database integration', 'Query optimization', 'Data synchronization'], '#128a72', '#cbeadb', '#fff'],
   ['CMS Platforms', 'Content that editors can manage and many screens can share.', ['Headless CMS', 'Content modelling', 'Content delivery APIs', 'E-commerce storefronts'], '#b97d00', '#ffe9a8', '#fff'],
@@ -270,7 +279,7 @@ function renderTech() {
     const [n, d, items, c, tint, on] = STACK[i];
     P.style.setProperty('--c', c); P.style.setProperty('--tint', tint); P.setAttribute('aria-labelledby', 'tab' + i);
     P.innerHTML = `<div class="sp-in"><div><span class="spn">Layer ${pad(i)} of ${pad(STACK.length - 1)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p>
-      <div class="chips">${items.map((t, k) => `<span class="chip${VERIFIED.has(t) ? ' real' : ''}" style="--i:${k}">${esc(t)}</span>`).join('')}</div></div>
+      <div class="chips">${items.map((t, k) => `<span class="chip${VERIFIED.has(t) ? ' real' : ''}" style="--i:${k}">${TECH_LOGOS[t] ? `<img src="${TECH_LOGOS[t]}" alt="" aria-hidden="true" loading="lazy">` : ''}${esc(t)}</span>`).join('')}</div></div>
       <div class="sparch" aria-hidden="true">${icon(i + 2)}</div></div>`;
     [...L.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
     if (focus) L.children[i].focus();
