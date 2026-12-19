@@ -245,7 +245,7 @@ function renderInterests() {
 function phone(p, i) {
   const src = p.shots[i];
   return `<div class="phone">${src
-    ? `<img src="${esc(src)}" alt="${esc(p.title)} screenshot ${i + 1} from Google Play" loading="lazy" width="190" height="400">`
+    ? `<img src="${esc(src)}" alt="${esc(p.title)} project screen ${i + 1}" loading="lazy" width="190" height="400">`
     : `<span>Screenshot placeholder<br>Add the real Google Play screenshot to <code>shots</code></span>`}</div>`;
 }
 function renderProjects() {
@@ -254,7 +254,7 @@ function renderProjects() {
     return `
     <article class="proj" style="--p:${p.accent};--i:${i}">
       <div class="info">
-        <div class="icon">${p.icon ? `<img src="${esc(p.icon)}" alt="${esc(p.title)} app icon" width="64" height="64">` : 'Icon placeholder'}</div>
+        <div class="icon">${p.icon ? `<img src="${esc(p.icon)}" alt="${esc(p.title)} app icon" width="64" height="64">` : '<span aria-hidden="true">VM</span>'}</div>
         <p class="cat">${esc(p.category)}</p>
         <h3>${esc(p.title)}</h3>
         <div class="project-meta"><span>${esc(p.type)}</span><span>${esc(p.industry)}</span></div>
@@ -267,7 +267,7 @@ function renderProjects() {
         </div>
         <a class="btn primary" href="${esc(p.url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(p.linkLabel || 'View on Google Play')}<span class="sr" hidden>${external ? ' (opens in a new tab)' : ''}</span></a>
       </div>
-      <div class="phones" aria-label="${esc(p.title)} app screens">${[0, 1].map(n => phone(p, n)).join('')}</div>
+      <div class="phones" aria-label="${esc(p.title)} project screens"><span class="preview-tag">Project preview <b>0${i + 1}</b></span>${[0, 1].map(n => phone(p, n)).join('')}</div>
     </article>`;
   }).join('');
 }
