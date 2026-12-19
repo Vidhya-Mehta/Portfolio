@@ -272,9 +272,8 @@ function phone(p, i) {
     : `<span>Screenshot placeholder<br>Add the real Google Play screenshot to <code>shots</code></span>`}</div>`;
 }
 function renderProjects() {
-  const list = $('#projectList');
+  const list = $('#projectList'), dialog = $('#projectDialog');
   list.innerHTML = PROJECTS.map((p, i) => {
-    const external = /^https?:/.test(p.url);
     return `
     <article class="proj" style="--p:${p.accent};--i:${i}">
       <div class="info">
@@ -286,10 +285,27 @@ function renderProjects() {
         <h3>${esc(p.title)}</h3>
       </div>
       <div class="phones" aria-label="${esc(p.title)} project screens"><span class="preview-tag">Project preview <b>0${i + 1}</b></span>${[0, 1].map(n => phone(p, n)).join('')}</div>
-      <button class="more project-more" type="button" aria-expanded="false" aria-controls="projectDetails${i}" data-project="${i}">Explore more</button>
-      <div class="project-details" id="projectDetails${i}" hidden>
+      <button class="more project-more" type="button" aria-expanded="false" aria-controls="projectDialog" aria-haspopup="dialog" data-project="${i}">Explore more</button>
+    </article>`;
+  }).join('');
+  list.addEventListener('click', e => {
+    const button = e.target.closest('button[data-project]');
+    if (!button) return;
+    if (dialog.open && button.getAttribute('aria-expanded') === 'true') {
+      dialog.close();
+      return;
+    }
+    const p = PROJECTS[Number(button.dataset.project)];
+    const external = /^https?:/.test(p.url);
+    dialog.style.setProperty('--p', p.accent);
+    dialog.innerHTML = `<div class="project-dialog-head">
+      <div><p class="cat">${esc(p.category)}</p><h3 id="projectDialogTitle">${esc(p.title)}</h3>
         <div class="project-meta"><span>${esc(p.type)}</span><span>${esc(p.industry)}</span></div>
-        <p class="project-summary">${esc(p.text)}</p>
+      </div>
+      <button class="project-close" type="button" aria-label="Close project details" data-close-project>&times;</button>
+    </div>
+    <div class="project-dialog-content">
+      <p class="project-summary">${esc(p.text)}</p>
         <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="project-facts">
           <div><strong>Problem</strong><p>${esc(p.problem)}</p></div>
@@ -297,17 +313,28 @@ function renderProjects() {
           <div><strong>Tools</strong><p>${esc(p.tools)}</p></div>
         </div>
         <a class="btn primary" href="${esc(p.url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(p.linkLabel || 'View on Google Play')}<span class="sr" hidden>${external ? ' (opens in a new tab)' : ''}</span></a>
-      </div>
-    </article>`;
-  }).join('');
-  list.addEventListener('click', e => {
-    const button = e.target.closest('button[data-project]');
-    if (!button) return;
-    const details = document.getElementById(button.getAttribute('aria-controls'));
-    const open = details.hidden;
-    details.hidden = !open;
-    button.setAttribute('aria-expanded', open);
-    button.textContent = open ? 'Hide details' : 'Explore more';
+    </div>`;
+    list.querySelectorAll('button[data-project]').forEach(item => {
+      const active = item === button;
+      item.setAttribute('aria-expanded', active);
+      item.textContent = active ? 'Hide details' : 'Explore more';
+    });
+    if (!dialog.open) dialog.showModal();
+  });
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog || e.target.closest('[data-close-project]')) dialog.close();
+  });
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && dialog.open) {
+      e.preventDefault();
+      dialog.close();
+    }
+  });
+  dialog.addEventListener('close', () => {
+    list.querySelectorAll('button[data-project]').forEach(item => {
+      item.setAttribute('aria-expanded', 'false');
+      item.textContent = 'Explore more';
+    });
   });
 }
 
