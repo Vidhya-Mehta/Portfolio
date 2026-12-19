@@ -60,9 +60,6 @@ const SERVICES = [
     value: 'Better performance can improve usability, responsiveness and confidence in the product.'
   }]
 ];
-// Grid sizing per service card, to keep the bento asymmetric.
-const SERVICE_SPANS = ['w6 big', 'w3', 'w3', 'w4', 'w4', 'w4', 'w3', 'w3', 'w3'];
-
 const INTERESTS = [
   ['UI/UX Design', 'Creating meaningful experiences through thoughtful design.', ['User Research & Requirement Analysis', 'User Journey Mapping', 'Wireframing & Prototyping', 'UI Design & Visual Systems', 'Responsive Interface Design', 'Usability & Interaction Design']],
   ['Mobile App Development (iOS & Android)', 'Exploring mobile applications that connect businesses with their audiences.', ['iOS Application Development', 'Android Application Development', 'Custom Mobile Applications', 'Responsive Mobile Interfaces', 'Third-Party API Integration', 'Application Testing & Deployment']],
@@ -192,7 +189,7 @@ const FILTERS = [['all', 'All'], ['design', 'Design'], ['mobile', 'Mobile'], ['w
 function renderServices() {
   $('#servicesGrid').innerHTML = SERVICES.map(([t, d, details], i) => {
     const empty = !t;
-    return `<article class="card ${SERVICE_SPANS[i]} ${empty ? 'c-white' : SURFACES[(i + 3) % 10]}">
+    return `<article class="card service-card ${empty ? 'c-white' : SURFACES[(i + 3) % 10]}">
       <span class="n">${pad(i)}</span>${icon(i)}
       <h3>${empty ? 'Additional Service' : esc(t)}</h3>
       ${empty ? '<p class="ph">Editable placeholder. Add a title and description in script.js.</p>'
