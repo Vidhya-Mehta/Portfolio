@@ -187,30 +187,56 @@ const INTEREST_CATS = ['design', 'mobile', 'web', 'web', 'web', 'web', 'web', 'q
 const FILTERS = [['all', 'All'], ['design', 'Design'], ['mobile', 'Mobile'], ['web', 'Web'], ['quality', 'Quality & care']];
 
 function renderServices() {
-  $('#servicesGrid').innerHTML = SERVICES.map(([t, d, details], i) => {
+  const grid = $('#servicesGrid'), dialog = $('#serviceDialog');
+  grid.innerHTML = SERVICES.map(([t, d], i) => {
     const empty = !t;
     return `<article class="card service-card ${empty ? 'c-white' : SURFACES[(i + 3) % 10]}">
       <span class="n">${pad(i)}</span>${icon(i)}
       <h3>${empty ? 'Additional Service' : esc(t)}</h3>
       ${empty ? '<p class="ph">Editable placeholder. Add a title and description in script.js.</p>'
         : `<p>${esc(d)}</p>
-          <button class="more" type="button" aria-expanded="false" aria-controls="serviceDetails${i}" data-service="${i}">Explore more</button>
-          <div class="service-details" id="serviceDetails${i}" hidden>
-            <div><strong>Who needs it</strong><p>${esc(details.forWho)}</p></div>
-            <div><strong>Problem it addresses</strong><p>${esc(details.problem)}</p></div>
-            <div><strong>Deliverables</strong><p>${esc(details.deliverables)}</p></div>
-            <div><strong>Business value</strong><p>${esc(details.value)}</p></div>
-          </div>`}
+          <button class="more" type="button" aria-expanded="false" aria-controls="serviceDialog" aria-haspopup="dialog" data-service="${i}">Explore more</button>`}
     </article>`;
   }).join('');
-  $('#servicesGrid').addEventListener('click', e => {
+  grid.addEventListener('click', e => {
     const button = e.target.closest('button[data-service]');
     if (!button) return;
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    const open = panel.hidden;
-    panel.hidden = !open;
-    button.setAttribute('aria-expanded', open);
-    button.textContent = open ? 'Hide details' : 'Explore more';
+    if (dialog.open && button.getAttribute('aria-expanded') === 'true') {
+      dialog.close();
+      return;
+    }
+    const [title, description, details] = SERVICES[Number(button.dataset.service)];
+    dialog.innerHTML = `<div class="service-dialog-head">
+      <div><span class="service-dialog-label">Service ${pad(Number(button.dataset.service))}</span><h3 id="serviceDialogTitle">${esc(title)}</h3><p>${esc(description)}</p></div>
+      <button class="service-close" type="button" aria-label="Close service details" data-close-service>&times;</button>
+    </div>
+    <div class="service-details">
+      <div><strong>Who needs it</strong><p>${esc(details.forWho)}</p></div>
+      <div><strong>Problem it addresses</strong><p>${esc(details.problem)}</p></div>
+      <div><strong>Deliverables</strong><p>${esc(details.deliverables)}</p></div>
+      <div><strong>Business value</strong><p>${esc(details.value)}</p></div>
+    </div>`;
+    grid.querySelectorAll('button[data-service]').forEach(item => {
+      const active = item === button;
+      item.setAttribute('aria-expanded', active);
+      item.textContent = active ? 'Hide details' : 'Explore more';
+    });
+    if (!dialog.open) dialog.showModal();
+  });
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog || e.target.closest('[data-close-service]')) dialog.close();
+  });
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && dialog.open) {
+      e.preventDefault();
+      dialog.close();
+    }
+  });
+  dialog.addEventListener('close', () => {
+    grid.querySelectorAll('button[data-service]').forEach(item => {
+      item.setAttribute('aria-expanded', 'false');
+      item.textContent = 'Explore more';
+    });
   });
 }
 
