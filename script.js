@@ -249,16 +249,24 @@ function phone(p, i) {
     : `<span>Screenshot placeholder<br>Add the real Google Play screenshot to <code>shots</code></span>`}</div>`;
 }
 function renderProjects() {
-  $('#projectList').innerHTML = PROJECTS.map((p, i) => {
+  const list = $('#projectList');
+  list.innerHTML = PROJECTS.map((p, i) => {
     const external = /^https?:/.test(p.url);
     return `
     <article class="proj" style="--p:${p.accent};--i:${i}">
       <div class="info">
-        <div class="icon">${p.icon ? `<img src="${esc(p.icon)}" alt="${esc(p.title)} app icon" width="64" height="64">` : '<span aria-hidden="true">VM</span>'}</div>
+        <div class="project-top">
+          <div class="icon">${p.icon ? `<img src="${esc(p.icon)}" alt="${esc(p.title)} app icon" width="48" height="48">` : '<span aria-hidden="true">VM</span>'}</div>
+          <span class="project-count">Project 0${i + 1}</span>
+        </div>
         <p class="cat">${esc(p.category)}</p>
         <h3>${esc(p.title)}</h3>
+      </div>
+      <div class="phones" aria-label="${esc(p.title)} project screens"><span class="preview-tag">Project preview <b>0${i + 1}</b></span>${[0, 1].map(n => phone(p, n)).join('')}</div>
+      <button class="more project-more" type="button" aria-expanded="false" aria-controls="projectDetails${i}" data-project="${i}">Explore more</button>
+      <div class="project-details" id="projectDetails${i}" hidden>
         <div class="project-meta"><span>${esc(p.type)}</span><span>${esc(p.industry)}</span></div>
-        <p>${esc(p.text)}</p>
+        <p class="project-summary">${esc(p.text)}</p>
         <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="project-facts">
           <div><strong>Problem</strong><p>${esc(p.problem)}</p></div>
@@ -267,9 +275,17 @@ function renderProjects() {
         </div>
         <a class="btn primary" href="${esc(p.url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(p.linkLabel || 'View on Google Play')}<span class="sr" hidden>${external ? ' (opens in a new tab)' : ''}</span></a>
       </div>
-      <div class="phones" aria-label="${esc(p.title)} project screens"><span class="preview-tag">Project preview <b>0${i + 1}</b></span>${[0, 1].map(n => phone(p, n)).join('')}</div>
     </article>`;
   }).join('');
+  list.addEventListener('click', e => {
+    const button = e.target.closest('button[data-project]');
+    if (!button) return;
+    const details = document.getElementById(button.getAttribute('aria-controls'));
+    const open = details.hidden;
+    details.hidden = !open;
+    button.setAttribute('aria-expanded', open);
+    button.textContent = open ? 'Hide details' : 'Explore more';
+  });
 }
 
 function renderTech() {
