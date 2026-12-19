@@ -17,11 +17,11 @@ const SERVICES = [
     deliverables: 'Mobile interface structure, app screens, application logic, API connections and testing support.',
     value: 'A well-planned app can make a service available, convenient and easier to use on mobile devices.'
   }],
-  ['React Native Development', 'Creating cross-platform mobile applications with reusable components and consistent interface behavior.', {
-    forWho: 'For teams that want a consistent mobile experience across Android and iOS from a shared codebase.',
-    problem: 'Separate native apps may increase development effort and create inconsistent behavior.',
-    deliverables: 'Reusable components, cross-platform screens, navigation, API integration and performance checks.',
-    value: 'A shared implementation can improve consistency and make future updates easier to manage.'
+  ['E-commerce Development', 'Building online shopping experiences that help customers discover products, check out securely and return with ease.', {
+    forWho: 'For businesses that want to sell products or services online through a clear, reliable storefront.',
+    problem: 'Customers may abandon a store when product discovery, checkout or payment feels confusing or unreliable.',
+    deliverables: 'Storefront structure, product pages, cart and checkout flows, payment integration and responsive design.',
+    value: 'A well-designed store can make purchasing easier for customers and simpler to manage for the business.'
   }],
   ['Web Application Development', 'Creating interactive browser-based applications for business workflows and customer needs.', {
     forWho: 'For organizations that need a custom browser-based tool, dashboard or customer-facing application.',
@@ -66,7 +66,7 @@ const SERVICE_SPANS = ['w6 big', 'w3', 'w3', 'w4', 'w4', 'w4', 'w3', 'w3', 'w3']
 const INTERESTS = [
   ['UI/UX Design', 'Creating meaningful experiences through thoughtful design.', ['User Research & Requirement Analysis', 'User Journey Mapping', 'Wireframing & Prototyping', 'UI Design & Visual Systems', 'Responsive Interface Design', 'Usability & Interaction Design']],
   ['Mobile App Development (iOS & Android)', 'Exploring mobile applications that connect businesses with their audiences.', ['iOS Application Development', 'Android Application Development', 'Custom Mobile Applications', 'Responsive Mobile Interfaces', 'Third-Party API Integration', 'Application Testing & Deployment']],
-  ['React Native Development', 'Understanding cross-platform development for consistent mobile experiences.', ['Cross-Platform App Development', 'Reusable Components', 'Native Device Feature Integration', 'API & Backend Integration', 'Mobile UI Implementation', 'Performance Optimization']],
+  ['E-commerce Development', 'Exploring online storefronts that make product discovery and purchasing clear and convenient.', ['E-commerce Storefronts', 'Product Catalogues', 'Shopping Cart & Checkout', 'Payment Gateway Integration', 'Order Management', 'Responsive Store Design']],
   ['Web Application Development', 'Building interactive digital experiences for modern business requirements.', ['Custom Web Applications', 'Frontend & Backend Development', 'Interactive User Interfaces', 'Database Integration', 'Third-Party Integrations', 'Responsive Web Development']],
   ['SaaS Application Development', 'Exploring scalable software products and cloud-based applications.', ['SaaS Product Development', 'Multi-Tenant Architecture', 'Subscription & Billing Integration', 'User Authentication', 'Dashboard Development', 'Scalable Architecture']],
   ['Custom Software Development', 'Understanding how software can address specific business challenges.', ['Business Process Automation', 'Custom Application Development', 'Enterprise Software Solutions', 'CRM & ERP Development', 'Database Design', 'System Integration']],
@@ -133,7 +133,7 @@ const STACK = [
 
 const FINDER = [
   ['An online store', 'E-commerce Development', 'Shoppers should find the right product quickly and buy without friction.', ['E-commerce Development', 'Payment gateway integration', 'Performance & Optimization', 'Accessibility'], 'What does a customer need to decide and buy in the fewest steps?', '#5b3df5'],
-  ['A mobile app', 'Mobile & web applications', 'A great app feels obvious: clear screens, quick responses and the same experience on every phone.', ['Mobile App Development', 'React Native', 'UI/UX Design', 'API integrations'], 'Who opens this app, and what are they trying to finish in the first minute?', '#e0562f'],
+  ['A mobile app', 'Mobile & web applications', 'A great app feels obvious: clear screens, quick responses and the same experience on every phone.', ['Mobile App Development', 'iOS & Android', 'UI/UX Design', 'API integrations'], 'Who opens this app, and what are they trying to finish in the first minute?', '#e0562f'],
   ['A business website', 'Website Development', 'A website should explain a business clearly, load fast and be easy for everyone to use.', ['Website Development', 'UI/UX Design', 'Accessibility', 'Performance & Optimization'], 'What should a first-time visitor understand and do within ten seconds?', '#128a72'],
   ['A tool for my team', 'Custom Software Development', 'Internal tools succeed when they match how people actually work, not how a manual says they should.', ['Custom Software Development', 'Business process automation', 'CRM & ERP', 'Database design'], 'Which repeated task costs your team the most time today?', '#2f7be0'],
   ['An AI idea', 'AI Solutions', 'The best AI features are practical: a clear job, clear limits and a human in the loop.', ['AI Solutions', 'Intelligent workflows', 'Automation', 'API integrations'], 'What decision or chore would you most like to hand to a helper?', '#d83a6c'],
@@ -177,7 +177,7 @@ const ICONS = [
 ];
 const icon = i => `<svg class="ic" viewBox="0 0 44 44" aria-hidden="true">${ICONS[i % ICONS.length]}</svg>`;
 
-const INTEREST_CATS = ['design', 'mobile', 'mobile', 'web', 'web', 'web', 'web', 'quality', 'quality', 'quality', 'web', 'web', 'design', 'design'];
+const INTEREST_CATS = ['design', 'mobile', 'web', 'web', 'web', 'web', 'web', 'quality', 'quality', 'quality', 'web', 'web', 'design', 'design'];
 const FILTERS = [['all', 'All'], ['design', 'Design'], ['mobile', 'Mobile'], ['web', 'Web'], ['quality', 'Quality & care']];
 
 function renderServices() {
