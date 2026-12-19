@@ -484,11 +484,7 @@ function initForm() {
       document.querySelector('[aria-invalid="true"]').focus(); return;
     }
     if (form.website.value) return; // honeypot: bots fill this hidden field
-    if (!FORM_ENDPOINT) {
-      status.className = 'status bad';
-      status.textContent = 'Your details look good. This demo form is not connected to a sending service yet; please use LinkedIn for direct contact.';
-      return;
-    }
+    if (!FORM_ENDPOINT) return;
     try {
       const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
       if (!res.ok) throw new Error();
