@@ -61,16 +61,16 @@ const SERVICES = [
   }]
 ];
 const INTERESTS = [
-  ['UI/UX Design', 'Creating meaningful experiences through thoughtful design.', ['User Research & Requirement Analysis', 'User Journey Mapping', 'Wireframing & Prototyping', 'UI Design & Visual Systems', 'Responsive Interface Design', 'Usability & Interaction Design']],
-  ['Mobile App Development (iOS & Android)', 'Exploring mobile applications that connect businesses with their audiences.', ['iOS Application Development', 'Android Application Development', 'Custom Mobile Applications', 'Responsive Mobile Interfaces', 'Third-Party API Integration', 'Application Testing & Deployment']],
+  ['UI/UX Design', 'Creating clear, accessible experiences through purposeful design.', ['User Research & Requirement Analysis', 'User Journey Mapping', 'Wireframing & Prototyping', 'UI Design & Visual Systems', 'Responsive Interface Design', 'Usability & Interaction Design']],
+  ['Mobile App Development (iOS & Android)', 'Building focused mobile experiences that connect businesses with their audiences.', ['iOS Application Development', 'Android Application Development', 'Custom Mobile Applications', 'Responsive Mobile Interfaces', 'Third-Party API Integration', 'Application Testing & Deployment']],
   ['E-commerce Development', 'Exploring online storefronts that make product discovery and purchasing clear and convenient.', ['E-commerce Storefronts', 'Product Catalogues', 'Shopping Cart & Checkout', 'Payment Gateway Integration', 'Order Management', 'Responsive Store Design']],
-  ['Web Application Development', 'Building interactive digital experiences for modern business requirements.', ['Custom Web Applications', 'Frontend & Backend Development', 'Interactive User Interfaces', 'Database Integration', 'Third-Party Integrations', 'Responsive Web Development']],
+  ['Web Application Development', 'Building dependable digital experiences for real business requirements.', ['Custom Web Applications', 'Frontend & Backend Development', 'Interactive User Interfaces', 'Database Integration', 'Third-Party Integrations', 'Responsive Web Development']],
   ['SaaS Application Development', 'Exploring scalable software products and cloud-based applications.', ['SaaS Product Development', 'Multi-Tenant Architecture', 'Subscription & Billing Integration', 'User Authentication', 'Dashboard Development', 'Scalable Architecture']],
   ['Custom Software Development', 'Understanding how software can address specific business challenges.', ['Business Process Automation', 'Custom Application Development', 'Enterprise Software Solutions', 'CRM & ERP Development', 'Database Design', 'System Integration']],
   ['API Integrations', 'Connecting applications and platforms through seamless integrations.', ['REST API Integration', 'Third-Party Service Integration', 'Payment Gateway Integration', 'Application Connectivity', 'Data Synchronization', 'API Testing & Documentation']],
   ['Application Support & Maintenance', 'Maintaining reliable digital products beyond their initial launch.', ['Application Monitoring', 'Bug Fixes', 'Software Updates', 'Technical Support', 'Security Updates', 'Application Improvements']],
   ['Application Performance Optimization', 'Exploring ways to make digital products faster and more efficient.', ['Website Speed Optimization', 'Frontend Performance', 'Backend Optimization', 'Database Query Optimization', 'Loading Time Improvements', 'Performance Monitoring']],
-  ['ADA / WCAG Accessibility', 'Understanding inclusive design and accessible digital experiences.', ['WCAG Accessibility', 'Semantic HTML', 'Keyboard Navigation', 'Screen Reader Compatibility', 'Color Contrast', 'Accessible Forms']],
+  ['ADA / WCAG Accessibility', 'Making inclusive digital experiences a consistent standard.', ['WCAG Accessibility', 'Semantic HTML', 'Keyboard Navigation', 'Screen Reader Compatibility', 'Color Contrast', 'Accessible Forms']],
   ['Landing Page Optimization', 'Clarifying a page so visitors understand the offer and know the next step.', ['Message Hierarchy', 'Conversion-Focused Structure', 'Clear Calls to Action', 'Responsive Landing Pages', 'Content Readability', 'Landing Page Testing']],
   ['Conversion Rate Optimization (CRO)', 'Reviewing journeys and friction points to improve the percentage of visitors who complete a goal.', ['Conversion Research', 'User Journey Review', 'A/B Test Planning', 'Funnel Analysis', 'Form Optimization', 'CTA Testing']],
   ['Social Media Content Creation', 'Creating clear, consistent visual and written content for social channels and campaigns.', ['Content Planning', 'Visual Content', 'Short-Form Copy', 'Campaign Formats', 'Brand Consistency', 'Content Scheduling']],
@@ -147,20 +147,20 @@ const FINDER = [
 ];
 
 const PRINCIPLES = [
-  ['Understanding Requirements', 'Every digital solution begins with understanding the actual problem.'],
-  ['User-Centered Thinking', 'Good digital experiences should be intuitive and accessible.'],
-  ['Technology Awareness', 'Explore technologies based on their practical relevance.'],
-  ['Attention to Detail', 'Focus on clarity, functionality, and quality.'],
-  ['Continuous Learning', 'Stay curious and keep improving through practical exploration.'],
-  ['Business Understanding', 'Connect technical possibilities with real business requirements.']
+  ['Understanding Requirements', 'I confirm the problem, priorities and success criteria before implementation begins.'],
+  ['User-Centered Thinking', 'I design for real needs, clear navigation and consistent usability.'],
+  ['Technology Awareness', 'I select tools based on practical relevance, maintainability and project goals.'],
+  ['Attention to Detail', 'I review structure, states, responsiveness, accessibility and presentation.'],
+  ['Continuous Improvement', 'I refine decisions through testing, feedback and measurable review.'],
+  ['Business Understanding', 'I connect technical choices with realistic outcomes and operational needs.']
 ];
 const STAGES = [
-  ['Understanding the Idea', 'Discover the requirements and objectives.'],
-  ['Research & Planning', 'Explore suitable approaches and possible solutions.'],
-  ['Experience & Design', 'Consider usability, structure, and visual direction.'],
-  ['Development', 'Translate the planned experience into functional solutions.'],
-  ['Testing & Refinement', 'Review functionality, usability, and quality.'],
-  ['Improvement', 'Identify opportunities for future enhancements.']
+  ['Understanding the Idea', 'Confirm the requirements, audience and project objectives.'],
+  ['Research & Planning', 'Evaluate the available options and define a focused delivery plan.'],
+  ['Experience & Design', 'Create an accessible structure, interface and visual direction.'],
+  ['Development', 'Turn the approved plan into a dependable, working solution.'],
+  ['Testing & Refinement', 'Validate functionality, usability, responsiveness and quality.'],
+  ['Improvement', 'Document lessons and define the strongest next iteration.']
 ];
 
 /* ===== RENDERING ===== */
@@ -378,7 +378,7 @@ function renderFinder() {
 
 function initStats() {
   const box = $('#stats');
-  const data = [[SERVICES.length, 'assigned service areas'], [INTERESTS.length, 'technical interest areas'], [PROJECTS.length, 'featured projects'], [STAGES.length, 'stages in my project process']];
+  const data = [[SERVICES.length, 'service areas'], [INTERESTS.length, 'capability areas'], [PROJECTS.length, 'featured projects'], [STAGES.length, 'stages in my project process']];
   box.innerHTML = data.map(([n, l]) => `<div class="stat"><b data-n="${n}">${reduce ? n : 0}</b><span>${esc(l)}</span></div>`).join('');
   if (reduce || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => es.forEach(en => {
