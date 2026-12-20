@@ -141,18 +141,18 @@ const FINDER = [
   ['An online store', 'E-commerce Development', 'Shoppers should find the right product quickly and buy without friction.', ['E-commerce Development', 'Payment gateway integration', 'Performance & Optimization', 'Accessibility'], 'What does a customer need to decide and buy in the fewest steps?', '#5b3df5'],
   ['A mobile app', 'Mobile & web applications', 'A great app feels obvious: clear screens, quick responses and the same experience on every phone.', ['Mobile App Development', 'iOS & Android', 'UI/UX Design', 'API integrations'], 'Who opens this app, and what are they trying to finish in the first minute?', '#e0562f'],
   ['A business website', 'Website Development', 'A website should explain a business clearly, load fast and be easy for everyone to use.', ['Website Development', 'UI/UX Design', 'Accessibility', 'Performance & Optimization'], 'What should a first-time visitor understand and do within ten seconds?', '#128a72'],
-  ['A tool for my team', 'Custom Software Development', 'Internal tools succeed when they match how people actually work, not how a manual says they should.', ['Custom Software Development', 'Business process automation', 'CRM & ERP', 'Database design'], 'Which repeated task costs your team the most time today?', '#2f7be0'],
+  ['A tool for a team', 'Custom Software Development', 'Internal tools succeed when they match how people actually work, not how a manual says they should.', ['Custom Software Development', 'Business process automation', 'CRM & ERP', 'Database design'], 'Which repeated task costs your team the most time today?', '#2f7be0'],
   ['An AI idea', 'AI Solutions', 'The best AI features are practical: a clear job, clear limits and a human in the loop.', ['AI Solutions', 'Intelligent workflows', 'Automation', 'API integrations'], 'What decision or chore would you most like to hand to a helper?', '#d83a6c'],
   ['Something that needs fixing', 'Application Support & Maintenance', 'Good products are looked after: bugs fixed, updates applied and slow spots made fast.', ['Application Support & Maintenance', 'Bug fixes', 'Performance & Optimization', 'Security updates'], 'When does it break or slow down, and who notices first?', '#b97d00']
 ];
 
 const PRINCIPLES = [
-  ['Understanding Requirements', 'I confirm the problem, priorities and success criteria before implementation begins.'],
-  ['User-Centered Thinking', 'I design for real needs, clear navigation and consistent usability.'],
-  ['Technology Awareness', 'I select tools based on practical relevance, maintainability and project goals.'],
-  ['Attention to Detail', 'I review structure, states, responsiveness, accessibility and presentation.'],
-  ['Continuous Improvement', 'I refine decisions through testing, feedback and measurable review.'],
-  ['Business Understanding', 'I connect technical choices with realistic outcomes and operational needs.']
+  ['Understanding Requirements', 'The problem, priorities and success criteria are confirmed before implementation begins.'],
+  ['User-Centered Thinking', 'Real needs, clear navigation and consistent usability guide the experience.'],
+  ['Technology Awareness', 'Tools are selected for practical relevance, maintainability and project goals.'],
+  ['Attention to Detail', 'Structure, states, responsiveness, accessibility and presentation are reviewed.'],
+  ['Continuous Improvement', 'Testing, feedback and measurable review help refine every solution.'],
+  ['Business Understanding', 'Technical choices connect to realistic outcomes and operational needs.']
 ];
 const STAGES = [
   ['Understanding the Idea', 'Confirm the requirements, audience and project objectives.'],
@@ -367,8 +367,8 @@ function renderFinder() {
     const [t, topic, text, areas, q, c] = FINDER[i];
     R.style.setProperty('--c', c);
     R.innerHTML = `<div class="o-in"><span class="spn">If you're building</span><h3>${esc(t)}</h3><p>${esc(text)}</p>
-      <h4>Areas of mine that connect to it</h4><div class="chips">${areas.map((a, k) => `<span class="chip" style="--i:${k}">${esc(a)}</span>`).join('')}</div>
-      <div class="first"><b>The first question I'd ask</b><br>${esc(q)}</div>
+      <h4>Relevant service areas</h4><div class="chips">${areas.map((a, k) => `<span class="chip" style="--i:${k}">${esc(a)}</span>`).join('')}</div>
+      <div class="first"><b>A useful first question</b><br>${esc(q)}</div>
       <button class="btn primary" type="button" data-topic="${esc(topic)}">Talk about this</button></div>`;
     [...O.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   };
@@ -378,7 +378,7 @@ function renderFinder() {
 
 function initStats() {
   const box = $('#stats');
-  const data = [[SERVICES.length, 'service areas'], [INTERESTS.length, 'capability areas'], [PROJECTS.length, 'featured projects'], [STAGES.length, 'stages in my project process']];
+  const data = [[SERVICES.length, 'service areas'], [INTERESTS.length, 'capability areas'], [PROJECTS.length, 'featured projects'], [STAGES.length, 'project stages']];
   box.innerHTML = data.map(([n, l]) => `<div class="stat"><b data-n="${n}">${reduce ? n : 0}</b><span>${esc(l)}</span></div>`).join('');
   if (reduce || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => es.forEach(en => {
@@ -394,7 +394,7 @@ const STAGE_DETAIL = [
   [['Is the next step obvious?', 'Is it usable for everyone?', 'Does the look support the goal?'], ['Wireframes', 'Prototypes', 'Visual system']],
   [['What structure stays maintainable?', 'Which parts can be reused?', 'How do the pieces connect?'], ['Components', 'Integrations', 'Working builds']],
   [['Where could someone get stuck?', 'Does it work on every screen?', 'What feels off?'], ['Test notes', 'Fixes', 'Polish']],
-  [['What would make it better?', 'What did I learn?', 'What comes next?'], ['Feedback notes', 'Improvement ideas', 'Next iteration']]
+  [['What would make it better?', 'What did the review reveal?', 'What comes next?'], ['Feedback notes', 'Improvement ideas', 'Next iteration']]
 ];
 
 function renderApproach() {
@@ -412,7 +412,7 @@ function renderApproach() {
     line.style.width = (i / 5 * 83.33) + '%';
     const [q, o] = STAGE_DETAIL[i];
     panel.innerHTML = `<div><h3>${esc(STAGES[i][0])}</h3><p>${esc(STAGES[i][1])}</p></div>
-      <div><h4>Questions I ask</h4><ul>${q.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><h4>Key questions</h4><ul>${q.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
       <div><h4>Typical outputs</h4><ul>${o.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   };
   const stop = () => { clearInterval(timer); timer = null; play.textContent = 'Play the workflow'; };
